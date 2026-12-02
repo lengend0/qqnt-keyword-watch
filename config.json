@@ -1,0 +1,35 @@
+{
+  "llbot": {
+    "ws_url": "ws://172.17.0.1:13001",
+    "http_url": "http://172.17.0.1:13000",
+    "token": "请替换为真实 token"
+  },
+  "target": {
+    "user_id": 100000000
+  },
+  "watch": {
+    "groups": [],
+    "keywords": ["活动", "报名", "聚会", "开会", "集合"],
+    "keyword_mode": "any"
+  },
+  "wecom": {
+    "webhook_url": ""
+  },
+  "debug": {
+    "ntfy_topic": "",
+    "ntfy_base": "https://ntfy.sh",
+    "ntfy_events": false
+  },
+  "watchdog": {
+    "interval": 120,
+    "stale_after": 300,
+    "webui_url": "http://<NAS内网IP>:6080"
+  },
+  "runtime": {
+    "data_dir": "/app/data",
+    "health_interval": 60,
+    "stale_after": 180,
+    "group_refresh": 3600,
+    "max_content": 1200
+  }
+}

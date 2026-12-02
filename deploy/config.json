@@ -1,0 +1,35 @@
+{
+  "llbot": {
+    "ws_url": "ws://172.17.0.1:13001",
+    "http_url": "http://172.17.0.1:13000",
+    "token": "REPLACE_WITH_LLBOT_TOKEN"
+  },
+  "target": {
+    "user_id": 100000000
+  },
+  "watch": {
+    "groups": [],
+    "keywords": ["活动", "报名", "聚会", "开会", "集合", "通知", "公告"],
+    "keyword_mode": "any"
+  },
+  "wecom": {
+    "webhook_url": ""
+  },
+  "debug": {
+    "ntfy_topic": "",
+    "ntfy_base": "https://ntfy.sh",
+    "ntfy_events": true
+  },
+  "watchdog": {
+    "interval": 120,
+    "stale_after": 300,
+    "webui_url": ""
+  },
+  "runtime": {
+    "data_dir": "/data",
+    "health_interval": 60,
+    "stale_after": 180,
+    "group_refresh": 3600,
+    "max_content": 1200
+  }
+}

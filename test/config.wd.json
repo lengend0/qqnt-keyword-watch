@@ -1,0 +1,23 @@
+{
+  "llbot": {
+    "ws_url": "ws://127.0.0.1:18081",
+    "http_url": "http://127.0.0.1:18080",
+    "token": "test-token-123"
+  },
+  "target": { "user_id": 100000000 },
+  "watch": {
+    "groups": [],
+    "keywords": ["活动", "报名"],
+    "keyword_mode": "any"
+  },
+  "wecom": { "webhook_url": "" },
+  "debug": { "ntfy_topic": "", "ntfy_base": "https://ntfy.sh", "ntfy_events": true },
+  "watchdog": { "interval": 5, "stale_after": 30, "webui_url": "http://127.0.0.1:6080" },
+  "runtime": {
+    "data_dir": "E:/work/QQNT/test/data",
+    "health_interval": 5,
+    "stale_after": 30,
+    "group_refresh": 60,
+    "max_content": 1200
+  }
+}

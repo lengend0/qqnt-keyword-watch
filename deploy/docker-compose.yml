@@ -1,0 +1,46 @@
+services:
+  # 协议端：LLBot v9（有 OneBot11 插件，负责登录 QQ 小号并把消息转成 OneBot 事件）
+  llbot:
+    image: linyuchen/llbot:latest
+    container_name: qqnt-llbot
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      WEBUI_PORT: "3080"
+      NTQQ_MODE: direct          # 无头模式，不需要常驻 QQ 客户端
+      CDN: china
+      LLBOT_CONTAINER: "1"
+      ONEBOT_WS_HOST: 0.0.0.0
+      ONEBOT_WS_PORT: "3001"
+      ONEBOT_WS_TOKEN: "REPLACE_WITH_LLBOT_TOKEN"
+      ONEBOT_HTTP_HOST: 0.0.0.0
+      ONEBOT_HTTP_PORT: "3000"
+      ONEBOT_HTTP_TOKEN: "REPLACE_WITH_LLBOT_TOKEN"
+    command:
+      - --plugin
+      - "@luckylillia-dev/plugin-nt-protocol"
+      - --plugin
+      - "@luckylillia-dev/plugin-onebot11"
+    volumes:
+      - ./llbot_config:/app/llbot/data
+    ports:
+      - "6080:3080"    # WebUI：浏览器打开用它扫码登录
+      - "13000:3000"   # OneBot11 HTTP（只给内网 watcher 用）
+      - "13001:3001"   # OneBot11 WS（只给内网 watcher 用）
+
+  # 监听端：自己写的 watcher + watchdog（纯标准库 Python，无第三方依赖）
+  watcher:
+    image: python:3.12-slim
+    container_name: qqnt-watch
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      PYTHONUNBUFFERED: "1"
+      WATCHER_CONFIG: /app/config.json
+    volumes:
+      - ./app:/app:ro
+      - ./data:/data
+      - ./app/config.json:/app/config.json:ro
+      - ./llbot_config:/llbot:ro   # 只读挂载，用于诊断脚本查看 LLBot 配置
+    command: ["/bin/sh", "/app/entrypoint.sh"]
+    mem_limit: 128m

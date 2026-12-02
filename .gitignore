@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 本地凭据与脱敏前的原始文件（切勿提交）
+.local_tokens.txt
+.local-backup/
+*.local.json
+
+# 测试运行时产物
+test/data/
+test/*.out
+test/*.err
+test/containers.json
+test/inspect_qqnt_watch.json
+
+# 第三方参考脚本（非本项目代码）
+ref/
+
+# 系统文件
+.DS_Store
+Thumbs.db
